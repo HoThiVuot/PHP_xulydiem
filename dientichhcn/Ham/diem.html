@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bảng điểm của em</title>
+</head>
+
+<body>
+
+    <form id="frm">
+
+        <h1>BẢNG ĐIỂM CỦA EM</h1>
+
+        Semester1:
+        <input type="text" name="hk1" id="hk1">
+        <br><br> Semester2:
+        <input type="text" name="hk2" id="hk2">
+        <br><br> Year:
+        <select name="year" id="year">
+            <option value="1">1</option>
+            <option value="2">2</option>
+        </select>
+        <br><br> Summarise:
+        <input type="text" id="sum" readonly>
+        <br><br>
+
+        <h2 id="result"></h2>
+
+        <button type="button" onclick="tinh()">OK</button>
+        <button type="button" onclick="huy()">Cancel</button>
+
+    </form>
+
+    <script>
+        function tinh() {
+            var data = new FormData(document.getElementById("frm"));
+
+            fetch("xuly.php", {
+                    method: "POST",
+                    body: data
+                })
+                .then(function(res) {
+                    return res.json();
+                })
+                .then(function(kq) {
+                    document.getElementById("sum").value = kq.dtb;
+                    document.getElementById("result").innerHTML = kq.ketqua;
+                });
+        }
+
+        function huy() {
+            document.getElementById("frm").reset();
+            document.getElementById("sum").value = "";
+            document.getElementById("result").innerHTML = "";
+        }
+    </script>
+
+</body>
+
+</html>
